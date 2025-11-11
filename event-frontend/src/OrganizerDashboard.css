@@ -1,0 +1,299 @@
+
+.organizer-dashboard {
+  --header-height: 72px; 
+  font-family: "Inter", sans-serif;
+  background-color: hsl(195, 40%, 98%);
+  padding: 30px;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background-color: #f8fafc;
+  padding: 12px 30px;
+  height: var(--header-height);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.logout-btn {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 4px 10px;       /* smaller padding */
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.75rem;      /* smaller font */
+  white-space: nowrap;      /* keep text in one line */
+  flex-shrink: 0;           /* do not shrink or stretch */
+  width: auto;              /* let width fit content */
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-nav {
+  display:flex;
+  gap:8px;
+}
+.header-nav-btn{
+  background: #2563eb;
+  color: #fff;
+  border: 1px solid rgba(37,99,235,0.9);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight:600;
+}
+.header-nav-btn:hover{ background: #1e56c7; }
+.header-nav-btn.active{ background: #1b4fbf; color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.12); }
+.header-nav-btn:focus{ outline: 2px solid rgba(37,99,235,0.18); }
+
+/* simple modal styles for profile/monitor */
+.oc-modal-backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index: 400;
+}
+.oc-modal{
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 520px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+
+.dashboard-sections {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.create-section,
+.events-section {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 320px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Keep the create form visible on larger screens */
+@media (min-width: 980px) {
+  .create-section {
+    flex: 0 0 360px; /* fixed-ish width */
+    /* leave space for header and some breathing room */
+    max-height: calc(100vh - (var(--header-height) + 32px));
+    overflow: auto;
+    position: sticky;
+    top: calc(var(--header-height) + 8px); /* below the header */
+    align-self: flex-start; /* align to top of container */
+  }
+  .events-section {
+    flex: 1 1 auto;
+    max-width: calc(100% - 380px);
+  }
+}
+
+.create-section h2,
+.events-section h2 {
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.create-section form input,
+.create-section form textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.poster-preview {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+/* helpers to show/hide sections */
+.hidden-section { display: none !important; }
+.full-section { width: 100%; flex: none; max-width: 100%; }
+
+.form-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.create-btn {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background-color: #9ca3af;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+/* Make events display as responsive cards with full poster */
+.events-section {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  gap: 18px;
+}
+
+.events-section .event-item {
+  display: inline-block;
+  vertical-align: top;
+  width: 320px;
+  margin-right: 14px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  transition: transform 0.18s ease-in-out, box-shadow 0.18s ease-in-out;
+}
+
+.events-section .event-item:hover {
+  transform: translateY(-6px);
+}
+
+.event-poster {
+  width: 100%;
+  height: 200px; /* fully visible poster */
+  object-fit: cover;
+  display: block;
+}
+
+.event-info {
+  padding: 14px 16px;
+}
+
+.event-info h3 {
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  color: #111827;
+}
+
+.event-info p { margin: 6px 0; color: #374151; }
+
+.event-actions {
+  display:flex;
+  gap:10px;
+  padding: 12px 16px 18px 16px;
+  justify-content: flex-end;
+}
+
+/* highlight selected card */
+.event-item.selected { box-shadow: 0 8px 24px rgba(37,99,235,0.18); border-color: #1b4fbf; transform: translateY(-6px); }
+
+/* ensure horizontal scroll looks clean */
+.events-section::-webkit-scrollbar { height: 10px; }
+.events-section::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 999px; }
+
+.event-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.view-btn {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.no-events {
+  color: #6b7280;
+  font-style: italic;
+  margin-top: 10px;
+}
+.notify-btn {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+  margin-left: 6px;
+}
+
+.notify-btn:hover {
+  background-color: #3d8b40;
+}
+
+
+/* Floating quick-access create button for small screens */
+@media (max-width: 979px) {
+  .floating-create-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(37,99,235,0.18);
+    cursor: pointer;
+    z-index: 200;
+  }
+}
+
+/* ensure scrolling to the create section leaves it visible below the sticky header */
+#create-event-section {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
